@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Eight-bit CPU simulator datapath</title>
+  <desc id="desc">Program counter and memory feed an instruction register and decoder controlling registers, ALU, memory writes, flags and output.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07111f"/><stop offset="1" stop-color="#102640"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-opacity=".3"/></filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0 0L0 6L9 3Z" fill="#71d7f4"/></marker>
+    <style>
+      .title{font:700 30px 'Segoe UI',sans-serif;fill:#f5f9ff}.sub{font:14px 'Segoe UI',sans-serif;fill:#9fb8d1}.box{fill:#112d49;stroke:#315a7b;stroke-width:1.5}.accent{fill:#10405b;stroke:#56d7eb;stroke-width:1.6}.h{font:700 18px 'Segoe UI',sans-serif;fill:#f6fbff}.t{font:14px Consolas,monospace;fill:#c9dbea}.line{fill:none;stroke:#71d7f4;stroke-width:2;marker-end:url(#arrow)}.ctrl{fill:none;stroke:#9a8cff;stroke-width:2;stroke-dasharray:7 6;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="700" rx="24" fill="url(#bg)"/>
+  <text x="55" y="58" class="title">CPU Architecture Simulator · Datapath</text>
+  <text x="55" y="87" class="sub">8-bit data · 8-bit address · four registers · unified 256-byte memory</text>
+
+  <g filter="url(#shadow)">
+    <rect x="55" y="155" width="170" height="105" rx="13" class="box"/>
+    <text x="82" y="193" class="h">Program Counter</text><text x="103" y="226" class="t">PC [7:0]</text>
+    <rect x="315" y="135" width="220" height="145" rx="13" class="accent"/>
+    <text x="345" y="175" class="h">Unified Memory</text><text x="345" y="208" class="t">256 × 8-bit</text><text x="345" y="237" class="t">code + data</text>
+    <rect x="625" y="155" width="180" height="105" rx="13" class="box"/>
+    <text x="655" y="193" class="h">Instruction Reg.</text><text x="684" y="226" class="t">IR [7:0]</text>
+    <rect x="895" y="135" width="250" height="145" rx="13" class="accent"/>
+    <text x="930" y="175" class="h">Control / Decoder</text><text x="930" y="208" class="t">opcode = IR[7:4]</text><text x="930" y="237" class="t">register = IR[1:0]</text>
+
+    <rect x="145" y="420" width="230" height="155" rx="13" class="box"/>
+    <text x="180" y="460" class="h">Register File</text><text x="180" y="495" class="t">R0  R1  R2  R3</text><text x="180" y="526" class="t">4 × 8-bit</text>
+    <rect x="485" y="420" width="210" height="155" rx="13" class="accent"/>
+    <text x="560" y="460" class="h">ALU</text><text x="525" y="495" class="t">ADD · DEC · +1</text><text x="545" y="526" class="t">mod 256</text>
+    <rect x="805" y="420" width="150" height="155" rx="13" class="box"/>
+    <text x="844" y="460" class="h">Flags</text><text x="866" y="501" class="t">Z</text>
+    <rect x="1015" y="420" width="130" height="155" rx="13" class="box"/>
+    <text x="1042" y="460" class="h">Output</text><text x="1046" y="501" class="t">byte[]</text>
+  </g>
+
+  <path d="M225 205H305" class="line"/><path d="M535 205H615" class="line"/><path d="M805 205H885" class="line"/>
+  <path d="M425 280V350H260V410" class="line"/><path d="M375 497H475" class="line"/><path d="M695 497H795" class="line"/><path d="M695 520H1005" class="line"/>
+  <path d="M590 410V350H425V290" class="line"/>
+  <path d="M1020 280V355H590V410" class="ctrl"/><path d="M970 280V365H260V410" class="ctrl"/>
+  <path d="M895 230H850V330H140V270" class="ctrl"/>
+
+  <text x="55" y="650" class="sub">Each trace cycle represents one complete software instruction, not a claim about original hardware clock timing.</text>
+</svg>

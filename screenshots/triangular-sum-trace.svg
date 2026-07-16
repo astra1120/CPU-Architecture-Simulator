@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Execution trace for triangular sum of five</title>
+  <desc id="desc">Selected trace states show R0 counting from five to zero while R1 accumulates fifteen.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07111f"/><stop offset="1" stop-color="#102640"/></linearGradient>
+    <style>
+      .title{font:700 28px 'Segoe UI',sans-serif;fill:#f5f9ff}.sub{font:14px 'Segoe UI',sans-serif;fill:#9fb8d1}.head{fill:#164967}.row{fill:#0e263e}.alt{fill:#12304b}.line{stroke:#315a7b}.h{font:700 14px 'Segoe UI',sans-serif;fill:#fff}.t{font:14px Consolas,monospace;fill:#d4e3f2}.green{fill:#75e6da}.orange{fill:#ffc857}.badge{fill:#193b55;stroke:#56d7eb}
+    </style>
+  </defs>
+  <rect width="1200" height="720" rx="24" fill="url(#bg)"/>
+  <text x="50" y="55" class="title">Triangular Sum · Deterministic Execution Trace</text>
+  <text x="50" y="84" class="sub">Program input N = 5 · result 15 (0x0F) · selected states from 21 executed instructions</text>
+
+  <g transform="translate(50 120)">
+    <rect width="1100" height="46" rx="8" class="head"/>
+    <text x="22" y="29" class="h">Cycle</text><text x="105" y="29" class="h">PC</text><text x="190" y="29" class="h">Instruction</text><text x="590" y="29" class="h">R0 counter</text><text x="730" y="29" class="h">R1 sum</text><text x="855" y="29" class="h">Z</text><text x="945" y="29" class="h">Effect</text>
+
+    <g transform="translate(0 54)"><rect width="1100" height="52" rx="6" class="row"/><text x="28" y="32" class="t">2</text><text x="103" y="32" class="t">02</text><text x="190" y="32" class="t">LDI R0, 0x05</text><text x="610" y="32" class="t green">05</text><text x="754" y="32" class="t">00</text><text x="860" y="32" class="t">0</text><text x="945" y="32" class="t">load N</text></g>
+    <g transform="translate(0 112)"><rect width="1100" height="52" rx="6" class="alt"/><text x="28" y="32" class="t">4</text><text x="103" y="32" class="t">06</text><text x="190" y="32" class="t">ADD R1, R0</text><text x="610" y="32" class="t">05</text><text x="754" y="32" class="t orange">05</text><text x="860" y="32" class="t">0</text><text x="945" y="32" class="t">sum += 5</text></g>
+    <g transform="translate(0 170)"><rect width="1100" height="52" rx="6" class="row"/><text x="28" y="32" class="t">7</text><text x="103" y="32" class="t">06</text><text x="190" y="32" class="t">ADD R1, R0</text><text x="610" y="32" class="t">04</text><text x="754" y="32" class="t orange">09</text><text x="860" y="32" class="t">0</text><text x="945" y="32" class="t">sum += 4</text></g>
+    <g transform="translate(0 228)"><rect width="1100" height="52" rx="6" class="alt"/><text x="28" y="32" class="t">10</text><text x="103" y="32" class="t">06</text><text x="190" y="32" class="t">ADD R1, R0</text><text x="610" y="32" class="t">03</text><text x="754" y="32" class="t orange">0C</text><text x="860" y="32" class="t">0</text><text x="945" y="32" class="t">sum += 3</text></g>
+    <g transform="translate(0 286)"><rect width="1100" height="52" rx="6" class="row"/><text x="28" y="32" class="t">13</text><text x="103" y="32" class="t">06</text><text x="190" y="32" class="t">ADD R1, R0</text><text x="610" y="32" class="t">02</text><text x="754" y="32" class="t orange">0E</text><text x="860" y="32" class="t">0</text><text x="945" y="32" class="t">sum += 2</text></g>
+    <g transform="translate(0 344)"><rect width="1100" height="52" rx="6" class="alt"/><text x="28" y="32" class="t">16</text><text x="103" y="32" class="t">06</text><text x="190" y="32" class="t">ADD R1, R0</text><text x="610" y="32" class="t">01</text><text x="754" y="32" class="t orange">0F</text><text x="860" y="32" class="t">0</text><text x="945" y="32" class="t">sum += 1</text></g>
+    <g transform="translate(0 402)"><rect width="1100" height="52" rx="6" class="row"/><text x="28" y="32" class="t">17</text><text x="103" y="32" class="t">08</text><text x="190" y="32" class="t">DEC R0</text><text x="610" y="32" class="t green">00</text><text x="754" y="32" class="t">0F</text><text x="860" y="32" class="t green">1</text><text x="945" y="32" class="t">loop ends</text></g>
+    <g transform="translate(0 460)"><rect width="1100" height="52" rx="6" class="alt"/><text x="28" y="32" class="t">19</text><text x="103" y="32" class="t">0B</text><text x="190" y="32" class="t">STORE R1, [0xF0]</text><text x="610" y="32" class="t">00</text><text x="754" y="32" class="t green">0F</text><text x="860" y="32" class="t">1</text><text x="945" y="32" class="t">M[F0] = 0F</text></g>
+  </g>
+  <g transform="translate(50 650)"><rect width="455" height="42" rx="21" class="badge"/><text x="24" y="27" class="h">OUTPUT 0x0F  ·  MEMORY[0xF0] 0x0F  ·  HALT</text></g>
+</svg>
